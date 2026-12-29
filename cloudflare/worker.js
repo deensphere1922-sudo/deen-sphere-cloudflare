@@ -114,8 +114,30 @@ export default {
 
   const body = await request.json();
   const question = String(body.question || '').trim();
+       
   let sources = [];
 
+       const knowledge = findGuideTopic(
+  question,
+  body.research === true
+);
+
+if (
+  knowledge &&
+  !body.hasAttachments &&
+  body.action !== 'transcribe'
+) {
+  return json({
+    choices: [
+      {
+        message: {
+          content: knowledge.answer
+        }
+      }
+    ],
+    sources: knowledge.sources
+  });
+}
   let answer = 'Reference search is available. Try Quran 2:255, Quran patience, or Hadith 5907.';
 
   const getData = async url => {
