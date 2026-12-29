@@ -1,3 +1,4 @@
+import { findGuideTopic } from './guide-knowledge.js';
 import { timingSafeEqual } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 import { makeDb } from './firebase-rest.js';
