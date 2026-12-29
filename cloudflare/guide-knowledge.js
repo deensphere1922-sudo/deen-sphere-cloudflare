@@ -279,15 +279,23 @@ Reference: Sahih al-Bukhari 8.`,
 function normalizeQuestion(value) {
   return String(value || '')
     .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(
-      /^(what is the meaning of|what are the benefits of|what is|what are|explain|tell me about|meaning of|benefits of)\s+/,
+      /^(?:please\s+)?(?:what does (?:the )?quran say about|what is the meaning of|what are the benefits of|what is the benefit of|what does|what is|what are|explain|tell me about|meaning of|benefits of|benefit of|define)\s+/,
       ''
     )
     .replace(
-      /\s+(mean|means|meaning|in islam|please)$/,
+      /^(?:how (?:do|can|should) i)\s+/,
+      'how to '
+    )
+    .replace(/^the\s+/, '')
+    .replace(
+      /\s+(?:mean|means|meaning|in islam|please|benefits)$/,
       ''
     )
     .trim();
