@@ -56,7 +56,11 @@ export default {
       if(path==='/api/health'){
         if(request.method!=='GET')return json({error:'Method not allowed'},405);
         // A liveness check only. Do not disclose configuration or secret values.
-        return json({ok:true,backend:'cloudflare',version:1});
+       return json({
+  ok: true,
+  backend: 'cloudflare',
+  version: 2
+});
       }
       if(path==='/api/news')return invoke(news,reqShape(request));
       if(path==='/api/news-cron'){
